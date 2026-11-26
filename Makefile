@@ -24,6 +24,12 @@ LUCI_DEPENDS:= \
 	+curl \
 	+ca-bundle
 
+define Build/Prepare/luci-app-tencentddns
+	chmod 0755 \
+		$(PKG_BUILD_DIR)/root/usr/bin/tencentddns \
+		$(PKG_BUILD_DIR)/root/etc/init.d/tencentddns
+endef
+
 define Package/luci-app-tencentddns/conffiles
 /etc/config/tencentddns
 endef
